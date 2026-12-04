@@ -1,0 +1,970 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    color: #493438;
+    background: #f7f1e7;
+    font-family: Georgia, serif
+}
+
+main {
+    min-height: 100svh
+}
+
+.scene {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    min-height: 100svh;
+    padding: 65px 22px 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 40%, #fffdf6, #f2e8da)
+}
+
+.scene.active {
+    display: flex
+}
+
+.scene:before {
+    content: '✧';
+    position: absolute;
+    top: 12%;
+    left: 12%;
+    color: #d8a9ad;
+    font-size: 30px
+}
+
+.scene:after {
+    content: '♡';
+    position: absolute;
+    bottom: 8%;
+    right: 12%;
+    color: #d8a9ad;
+    font-size: 30px;
+    pointer-events: none
+}
+
+h1 {
+    font-weight: 500;
+    font-size: clamp(32px, 6vw, 56px);
+    line-height: 1.08;
+    margin: 12px 0
+}
+
+em {
+    color: #c84c78
+}
+
+small {
+    color: #bd7184;
+    font-style: italic;
+    letter-spacing: 1px
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #806b6b;
+    max-width: 420px;
+    margin: 10px 0 22px
+}
+
+button {
+    border: 0;
+    border-radius: 40px;
+    background: linear-gradient(#d9668e, #b83d69);
+    color: white;
+    padding: 14px 28px;
+    font: 600 14px system-ui;
+    box-shadow: 0 5px 0 #9d3c6040, 0 8px 20px #b83d6925;
+    cursor: pointer;
+    z-index: 2
+}
+
+button:hover {
+    filter: brightness(1.08)
+}
+
+button:focus-visible {
+    outline: 3px solid #d7a64a;
+    outline-offset: 4px
+}
+
+#sound {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    padding: 10px 15px;
+    z-index: 10
+}
+
+.envelope-art {
+    position: relative;
+    width: min(310px, 80vw);
+    height: 240px;
+    margin: 15px 0 20px
+}
+
+.envelope {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    height: 155px;
+    background: linear-gradient(145deg, #faaa0a, #fba637);
+    border: 1px solid #ed8b1a;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #e77f1730;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: #c94148;
+    font-size: 38px
+}
+
+.envelope:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #ec9010;
+    clip-path: polygon(0 0, 100% 0, 50% 68%);
+    filter: drop-shadow(0 2px 2px #9b7a55)
+}
+
+.envelope b {
+    z-index: 1;
+    background: #b95d77;
+    color: #ffd3d4;
+    border-radius: 50%;
+    padding: 8px;
+    font-size: 27px;
+    box-shadow: 0 3px 5px rgb(147, 147, 33)
+}
+
+.envelope span {
+    z-index: 1
+}
+
+.note {
+    position: absolute;
+    left: 15%;
+    width: 70%;
+    top: 28px;
+    padding: 25px;
+    background: #fff9eb;
+    border: 1px solid #e4c9b7;
+    transform: rotate(-5deg);
+    font-size: 24px
+}
+
+.teddy {
+    width: 145px;
+    filter: drop-shadow(0 8px 5px #80572c25)
+}
+
+.peek {
+    position: absolute;
+    bottom: 0;
+    left: -32px;
+    width: 115px;
+    z-index: 1
+}
+
+.night {
+    background: radial-gradient(ellipse at bottom, #30244e, #101029 70%);
+    color: #fff5ed
+}
+
+.night p {
+    color: #c8bdd6
+}
+
+.night small {
+    color: #eab515
+}
+
+.night button {
+    background: linear-gradient(#ffe9a2, #e8b844);
+    color: #60431f
+}
+
+.nightbear {
+    position: absolute;
+    bottom: 6%;
+    left: 7%;
+    opacity: .3
+}
+
+.night.lit {
+    background: radial-gradient(ellipse at 15% 0, #fff6c5, #a28bb8 45%, #33274f)
+}
+
+.night.lit .nightbear {
+    opacity: 1
+}
+
+.party {
+    background: repeating-linear-gradient(90deg, #fff8ec 0 35px, #f4e8df 35px 70px)
+}
+
+.party-art,
+.wish-art {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    position: relative;
+    margin: 25px 0;
+    max-width: 100%
+}
+
+.cake {
+    width: min(220px, 48vw)
+}
+
+.party-art .teddy {
+    margin-left: -50px;
+    z-index: 1
+}
+
+.balloons {
+    position: absolute;
+    left: -20px;
+    top: -30px;
+    font-size: 55px
+}
+
+.cut-cake {
+    position: relative;
+    width: min(350px, 85vw);
+    aspect-ratio: 320/270;
+    margin: 15px 0 25px
+}
+
+.cut-cake img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    transition: transform 1s
+}
+
+.cut-cake img:first-child {
+    clip-path: inset(0 50% 0 0)
+}
+
+.cut-cake img:last-child {
+    clip-path: inset(0 0 0 50%)
+}
+
+.cut-cake.cut img:first-child {
+    transform: translateX(-12px) rotate(-3deg)
+}
+
+.cut-cake.cut img:last-child {
+    transform: translateX(12px) rotate(3deg)
+}
+
+.photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 440px;
+    margin: 15px 0 30px
+}
+
+.polaroid {
+    width: 125px;
+    padding: 8px 8px 20px;
+    background: white;
+    box-shadow: 0 5px 15px #72573c30;
+    transform: rotate(-7deg);
+    font-size: 11px
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(7deg)
+}
+
+.polaroid img {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    background: #f5dfdc
+}
+
+.letter {
+    max-width: 470px;
+    text-align: left;
+    background: #fff9e9;
+    padding: 25px 28px;
+    box-shadow: 0 8px 25px #85694b25;
+    border: 1px solid #ead8bc;
+    margin-bottom: 24px
+}
+
+.letter h1 {
+    font-size: 34px
+}
+
+.letter p {
+    font-size: 15px;
+    margin: 12px 0
+}
+
+.signature {
+    text-align: right;
+    color: #bd5278
+}
+
+.finale {
+    background: radial-gradient(ellipse, #fff5ed, #f2c8dc)
+}
+
+.final-art {
+    position: relative
+}
+
+.final-art span {
+    position: absolute;
+    left: -30px;
+    top: -15px;
+    font-size: 65px
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9
+}
+
+
+/* Vintage opening */
+.scene.vintage-opening {
+    background: radial-gradient(ellipse, #fffef8 15%, #f9f5ec 65%, #f0e9dc);
+    padding: 45px 24px;
+    isolation: isolate;
+    color: #302625;
+    overflow: hidden
+}
+
+.vintage-opening:before,
+.vintage-opening:after {
+    display: none
+}
+
+.intro-heading {
+    position: relative;
+    z-index: 1
+}
+
+.handwritten {
+    font: 500 26px Caveat, cursive;
+    color: #bd657e;
+    transform: rotate(-4deg);
+    margin-bottom: 10px
+}
+
+.vintage-opening h1 {
+    font: 500 clamp(36px, 8vw, 65px)/1.12 'Playfair Display', Georgia, serif;
+    letter-spacing: -1.5px;
+    margin: 0
+}
+
+.vintage-opening h1 em {
+    color: #bd5274
+}
+
+.vintage-opening p {
+    font: 400 16px Nunito, sans-serif;
+    margin: 16px auto 0;
+    color: #716561
+}
+
+.vintage-gift {
+    position: relative;
+    width: min(440px, 76vw);
+    aspect-ratio: 1/.91;
+    margin: 12px auto 18px
+}
+
+.birthday-note {
+    position: absolute;
+    width: 77%;
+    height: 65%;
+    left: 11.5%;
+    top: 3%;
+    padding: clamp(12px, 4vw, 30px) 10px;
+    border-radius: 5px;
+    background: #fffdf6 radial-gradient(#dca9b7 1.5px, transparent 1.8px) 0 0/20px 20px;
+    box-shadow: 0 5px 18px #806c4820;
+    transform: rotate(-5deg);
+    z-index: 1
+}
+
+.birthday-note span {
+    font: 25px Caveat, cursive;
+    color: #75645b
+}
+
+.birthday-note h2 {
+    font: italic 500 clamp(30px, 7vw, 45px) 'Playfair Display', Georgia, serif;
+    color: #b84f70;
+    margin: 5px 0
+}
+
+.note-stars {
+    color: #c6a264;
+    letter-spacing: 5px
+}
+
+.vintage-envelope {
+    position: absolute;
+    bottom: 5%;
+    left: 0;
+    width: 100%;
+    height: 61%;
+    background: linear-gradient(145deg, #d69d3c, #cf903f);
+    border: 1px solid #bc7a29;
+    border-radius: 8px;
+    box-shadow: 0 12px 22px #76573725, inset 0 0 12px #cd9d25;
+    z-index: 2
+}
+
+.envelope-left,
+.envelope-right,
+.envelope-bottom,
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit
+}
+
+.envelope-left {
+    background: linear-gradient(120deg, #f7e7cc, #c6893e);
+    clip-path: polygon(0 0, 56% 55%, 0 100%)
+}
+
+.envelope-right {
+    background: linear-gradient(240deg, #f7e7cc, #e08311);
+    clip-path: polygon(100% 0, 44% 55%, 100% 100%)
+}
+
+.envelope-bottom {
+    background: linear-gradient(#f8e8cd, #a56819);
+    clip-path: polygon(0 100%, 50% 30%, 100% 100%)
+}
+
+.envelope-flap {
+    background: linear-gradient(160deg, #fff0d6, #cd862e);
+    clip-path: polygon(0 0, 100% 0, 54% 66%, 46% 66%);
+    transform-origin: top center;
+    z-index: 2
+}
+
+.lavender-bow {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    width: 48%;
+    height: 52%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    z-index: 5;
+    filter: drop-shadow(2px 5px 3px #72526b44)
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+    top: 12%;
+    width: 49%;
+    height: 42%;
+    border: 2px solid #d6bfdc;
+    background: linear-gradient(145deg, #84658e, #ddc4e5 38%, #b395c3 65%, #92739f);
+    box-shadow: inset 0 0 8px #f4dff5
+}
+
+.bow-left {
+    left: 2%;
+    border-radius: 70% 30% 40% 60%;
+    transform: rotate(-22deg)
+}
+
+.bow-right {
+    right: 2%;
+    border-radius: 30% 70% 60% 40%;
+    transform: rotate(22deg)
+}
+
+.tail-left,
+.tail-right {
+    position: absolute;
+    top: 42%;
+    width: 25%;
+    height: 65%;
+    background: linear-gradient(90deg, #9474a3, #d5b9df, #ac8ab8);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%)
+}
+
+.tail-left {
+    left: 29%;
+    transform: rotate(27deg)
+}
+
+.tail-right {
+    right: 29%;
+    transform: rotate(-27deg)
+}
+
+.wax-seal {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    width: 40%;
+    transform: translateX(-50%);
+    z-index: 6;
+    filter: drop-shadow(0 3px 3px #793b4c55)
+}
+
+.lavender-flowers {
+    position: absolute;
+    left: 40%;
+    top: -23%;
+    width: 36%;
+    height: 90%;
+    z-index: 4;
+    transform: rotate(12deg)
+}
+
+.gift-teddy,
+.gift-teddy {
+    width: 35%;
+    bottom: 0;
+    left: -10%
+}
+
+.vintage-opening #openGift {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 23px 12px 12px;
+    border: 1px solid #dca6b8;
+    border-radius: 60px;
+    background: linear-gradient(145deg, #ce8fa5, #ad647e);
+    color: #fff9f5;
+    font: 700 16px Nunito, sans-serif;
+    box-shadow: 0 5px 0 #95556e, 0 8px 18px #a96c8225
+}
+
+.surprise-button:after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed #f4d5de;
+    border-radius: inherit;
+    pointer-events: none
+}
+
+.button-heart {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, #eab5c7, #aa637d);
+    box-shadow: 0 2px 5px #8c526b66
+}
+
+.floating-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1
+}
+
+.floating-decor span {
+    position: absolute;
+    color: #d9a1b3;
+    font-size: 25px;
+    animation: softSparkle 3s ease-in-out infinite
+}
+
+.floating-decor span:nth-child(1) {
+    top: 13%;
+    left: 15%
+}
+
+.floating-decor span:nth-child(2) {
+    top: 25%;
+    right: 12%
+}
+
+.floating-decor span:nth-child(3) {
+    bottom: 8%;
+    left: 9%
+}
+
+.floating-decor span:nth-child(4) {
+    bottom: 23%;
+    right: 10%
+}
+
+.floating-decor span:nth-child(5) {
+    top: 50%;
+    left: 6%
+}
+
+.floating-decor span:nth-child(6) {
+    bottom: 12%;
+    right: 24%
+}
+
+.final-art .teddy {
+    width: min(300px, 70vw)
+}
+
+.teddy {
+    object-fit: contain;
+    border-radius: 26%
+}
+
+.nightbear {
+    width: min(145px, 32vw)
+}
+
+@media(max-width:480px) {
+    .scene.vintage-opening {
+        padding: 35px 18px
+    }
+
+    .vintage-opening p {
+        font-size: 13px
+    }
+
+    .vintage-opening #openGift {
+        font-size: 14px
+    }
+}
+
+/* Pink reference-inspired front page */
+.scene.vintage-opening {
+    background: radial-gradient(ellipse at 48% 35%, #fffdfb 0%, #fff5f8 58%, #fbe6f3 100%);
+    padding: clamp(24px, 4vh, 48px) 22px;
+    justify-content: center;
+    gap: 0
+}
+
+.vintage-opening .handwritten {
+    color: #e91670;
+    font-size: clamp(24px, 4vw, 34px);
+    margin-bottom: 12px
+}
+
+.vintage-opening h1 {
+    color: #302629;
+    font-size: clamp(34px, 6.4vw, 64px);
+    font-weight: 600;
+    line-height: 1.08
+}
+
+.vintage-opening h1 em,
+.birthday-note h2 {
+    color: #ed1269
+}
+
+.vintage-opening p {
+    max-width: none;
+    color: #494047;
+    font-size: clamp(13px, 2.6vw, 19px);
+    margin: 14px auto 0
+}
+
+.vintage-gift {
+    width: min(480px, 77vw, 49vh);
+    aspect-ratio: 1/.99;
+    margin: 22px auto 12px
+}
+
+.birthday-note {
+    width: 82%;
+    left: 9%;
+    top: 0;
+    height: 67%;
+    border: 1px solid #efdae5;
+    border-radius: 20px;
+    background: #fff8fc radial-gradient(#efa6c4 2px, transparent 2.5px) 0 0/24px 24px;
+    box-shadow: 0 9px 24px #b77d9a25;
+    padding-top: clamp(15px, 3vh, 32px)
+}
+
+.vintage-envelope {
+    height: 63%;
+    bottom: 3%;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e29a0a, #cd7e29);
+    border: 2px solid #e7c49d;
+    box-shadow: 0 15px 24px #b77d9a35, inset 0 0 8px #fff5dd;
+    transform: rotate(-2deg)
+}
+
+.envelope-flap {
+    background: linear-gradient(155deg, #fff1d0, #f98806);
+    filter: drop-shadow(0 4px 3px #97643e88)
+}
+
+.envelope-bottom {
+    background: linear-gradient(150deg, #fff0d4, #f98806)
+}
+
+.lavender-bow {
+    width: 53%;
+    height: 58%;
+    top: 58%
+}
+
+.bow-left,
+.bow-right {
+    background: linear-gradient(135deg, #80539d, #e4c5f6 38%, #a779c5 70%, #785294);
+    border-color: #e7c8f5
+}
+
+.wax-seal {
+    filter: drop-shadow(0 4px 4px #a53a5c88)
+}
+
+.gift-teddy {
+    width: 42%;
+    left: -14%;
+    bottom: 3%;
+    filter: drop-shadow(0 6px 5px #94613d30)
+}
+
+.vintage-opening #openGift {
+    background: linear-gradient(#e28aaf, #bd527f);
+    box-shadow: 0 6px 0 #a34069, 0 12px 22px #c66a9a33;
+    font-size: clamp(14px, 3vw, 19px);
+    padding: 12px 25px 12px 12px
+}
+
+.floating-decor span {
+    color: #ef83ae;
+    text-shadow: 0 0 8px #ffc6df
+}
+
+.floating-decor span:nth-child(3) {
+    font-size: 42px
+}
+
+@media(max-width:480px) {
+    .vintage-gift {
+        width: min(76vw, 48vh)
+    }
+
+    .birthday-note h2 {
+        font-size: clamp(25px, 7vw, 38px)
+    }
+}
+
+/* Final unified pastel theme */
+body {
+    font-family: Nunito, system-ui, sans-serif;
+    background: #fff3f8
+}
+
+h1,
+.letter h1 {
+    font-family: 'Playfair Display', Georgia, serif
+}
+
+.scene:not(.night):not(.vintage-opening) {
+    background: radial-gradient(ellipse at 50% 35%, #fffefa, #fce8f1)
+}
+
+.scene.vintage-opening {
+    padding: clamp(24px, 4vh, 48px) 24px 38px
+}
+
+.vintage-opening h1 {
+    font-size: clamp(32px, 7.5vw, 72px);
+    letter-spacing: -.045em
+}
+
+.vintage-gift {
+    width: min(510px, 75vw, 52svh);
+    margin: 24px auto 18px
+}
+
+.gift-teddy {
+    position: absolute;
+    z-index: 7;
+    object-fit: contain;
+    animation: characterFloat 3.5s ease-in-out infinite;
+    max-height: 76%;
+    width: 43%;
+    left: -15%;
+    bottom: 3%
+}
+
+.birthday-note {
+    transform: rotate(-4deg);
+    background-color: #fff9fc
+}
+
+.vintage-opening #openGift {
+    min-height: 54px;
+    box-shadow: 0 7px 0 #a34069, 0 14px 25px #c66a9a44
+}
+
+.floating-decor span {
+    font-size: clamp(18px, 4vw, 36px)
+}
+
+.floating-decor span:nth-child(3) {
+    color: #ee628d
+}
+
+.night {
+    background: radial-gradient(ellipse at bottom, #352451, #101029 75%)
+}
+
+.night.lit {
+    background: radial-gradient(ellipse at 50% 0, #fff4c1, #9c82b4 50%, #352451)
+}
+
+.night h1 {
+    z-index: 1
+}
+
+.party-art,
+.wish-art {
+    min-height: 210px
+}
+
+.balloons {
+    display: flex;
+    gap: 8px;
+    top: -40px;
+    left: 0
+}
+
+.balloons i {
+    display: block;
+    width: 44px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff5, #f09ab9 45%, #d16b95);
+    position: relative;
+    animation: balloonBob 3s ease-in-out infinite
+}
+
+.balloons i:nth-child(2) {
+    background: radial-gradient(circle at 30% 25%, #fff8, #bca3e8 45%, #9174c5);
+    animation-delay: .5s
+}
+
+.balloons i:nth-child(3) {
+    background: radial-gradient(circle at 30% 25%, #fff8, #f7d48e 45%, #d9a34e);
+    animation-delay: 1s
+}
+
+.balloons i:after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 50px;
+    border-left: 1px solid #a48b9c
+}
+
+.letter {
+    border-radius: 12px;
+    background: #fffaf7;
+    border-color: #f1d2df
+}
+
+.polaroid {
+    border-radius: 3px
+}
+
+.polaroid img {
+    object-fit: cover
+}
+
+.final-art .teddy {
+    width: min(290px, 70vw)
+}
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 12.5%;
+    background: #ed79a6;
+    z-index: 12;
+    transition: width .5s
+}
+
+#sound {
+    font-size: 15px
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .85
+}
+
+@media(max-width:480px) {
+    .vintage-gift {
+        width: min(77vw, 49svh)
+    }
+
+    .vintage-opening h1 {
+        font-size: clamp(30px, 8vw, 44px)
+    }
+
+    .vintage-opening .handwritten {
+        font-size: 26px
+    }
+
+    .scene {
+        padding: 54px 18px 35px
+    }
+
+    .vintage-opening p {
+        font-size: 13px
+    }
+
+    .party-art,
+    .wish-art {
+        min-height: 160px
+    }
+
+    .polaroid {
+        width: 110px
+    }
+}
+
+@media(max-height:650px) and (min-width:600px) {
+    .vintage-gift {
+        width: min(400px, 43svh)
+    }
+
+    .vintage-opening h1 {
+        font-size: 40px
+    }
+
+    .vintage-opening .handwritten {
+        font-size: 23px
+    }
+
+    .scene.vintage-opening {
+        padding: 18px 24px 25px
+    }
+}

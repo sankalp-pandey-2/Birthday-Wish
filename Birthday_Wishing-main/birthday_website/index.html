@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A little birthday surprise for Annu..</title>
+    <meta name="theme-color" content="#fff1f7">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Nunito:wght@400;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body><audio id="music" loop src="assets/music/Birthday_song.mpeg"></audio><button id="sound"
+        aria-label="Toggle music">♫</button>
+    <div id="progress" aria-label="Surprise progress"></div>
+    <main>
+        <section class="scene active opening vintage-opening">
+            <div class="floating-decor" aria-hidden="true">
+                <span>✦</span><span>✧</span><span>♥</span><span>✦</span><span>♡</span><span>✧</span></div>
+            <div class="intro-heading">
+                <div class="handwritten">a little something ✦</div>
+                <h1>There's<br>something <em>for you</em></h1>
+                <p>A tiny surprise, made with love just for you.</p>
+            </div>
+            <div class="vintage-gift">
+                <div class="birthday-note"><span>for</span>
+                    <h2 data-name>Annu..</h2>
+                    <div class="note-stars">✧ ♥ ✦</div>
+                </div>
+                <div class="vintage-envelope">
+                    <div class="envelope-left"></div>
+                    <div class="envelope-right"></div>
+                    <div class="envelope-bottom"></div>
+                    <div class="envelope-flap"></div><img class="lavender-flowers" src="assets/animations/flowers.svg"
+                        alt="">
+                    <div class="lavender-bow">
+                        <div class="bow-left"></div>
+                        <div class="bow-right"></div>
+                        <div class="tail-left"></div>
+                        <div class="tail-right"></div><svg class="wax-seal" viewBox="0 0 100 100" aria-hidden="true">
+                            <path d="M50 91 C35 78 5 58 5 32 C5 5 35 1 50 24 C65 1 95 5 95 32 C95 58 65 78 50 91Z"
+                                fill="#c46b7d" stroke="#f3b1b7" stroke-width="5" />
+                            <path d="M50 72 C30 57 19 45 22 33 Q30 17 50 38 Q70 17 78 33 C81 45 70 57 50 72Z"
+                                fill="none" stroke="#f0a4ae" stroke-width="4" />
+                        </svg>
+                    </div>
+                </div>
+                <img class="gift-teddy" src="assets/animations/front-teddy.png" alt="Birthday teddy bear">
+            </div>
+            <button id="openGift" class="surprise-button"><span class="button-heart">♥</span>Open your surprise
+                <span>✨</span></button>
+        </section>
+        <section class="scene night"><small>Shhh...</small>
+            <h1>The room is<br>waiting for you.</h1>
+            <p>Something magical is about to happen.</p><button id="lights">Turn on the lights</button><img
+                class="nightbear teddy" src="assets/animations/teddy.svg" alt="Teddy">
+        </section>
+        <section class="scene party"><small>Today is your day!</small>
+            <h1>Happy Birthday,<br><em data-name></em> ✨</h1>
+            <p>Let the celebration begin!</p><button data-next>It's cake time!</button>
+            <div class="party-art">
+                <div class="balloons" aria-hidden="true"><i></i><i></i><i></i></div><img class="cake"
+                    src="assets/animations/cake.svg" alt="Birthday cake"><img class="teddy"
+                    src="assets/animations/teddy.svg" alt="Teddy">
+            </div>
+        </section>
+        <section class="scene"><small>Cake time!</small>
+            <h1 id="cutTitle">Make the first cut ✨</h1>
+            <p id="cutText">Every birthday deserves a little sweetness.</p>
+            <div class="cut-cake" id="cutCake"><img src="assets/animations/cake.svg" alt="Left half of cake"><img
+                    src="assets/animations/cake.svg" alt="Right half of cake"></div><button id="cut">Make the first
+                cut</button>
+        </section>
+        <section class="scene">
+            <div class="wish-art"><img class="teddy" src="assets/animations/teddy.svg" alt="Teddy"><img class="cake"
+                    src="assets/animations/image.png" alt="Cake"></div>
+            <h1 id="wishTitle">Close your eyes...</h1>
+            <p id="wishText">Make a little wish for the year ahead.</p><button id="wish">I made my wish</button>
+        </section>
+        <section class="scene"><small>Little memories ♡</small>
+            <h1>Some moments are<br>worth keeping forever.</h1>
+            <p>Here's to all the little things that make you smile.</p>
+            <div class="photos" id="photos"></div><button data-next>Read your letter ♡</button>
+        </section>
+        <section class="scene">
+            <article class="letter"><small>A letter for you</small>
+                <h1>For you, <em data-name></em></h1>
+                <div id="letter"></div>
+                <p class="signature">With lots of love ♡</p>
+            </article><button data-next>One last thing...</button>
+        </section>
+        <section class="scene finale">
+            <div class="final-art"><span aria-hidden="true">🎈</span><img class="teddy"
+                    src="assets/animations/teddy.svg" alt="Birthday teddy"></div>
+            <h1>Happy Birthday,<br><em data-name></em>! 🎂</h1>
+            <p>May your day be as special as you are.</p><button id="replay">Replay the surprise</button>
+        </section>
+    </main>
+    <div id="confetti" aria-hidden="true"></div>
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

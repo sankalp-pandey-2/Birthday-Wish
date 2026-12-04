@@ -1,0 +1,205 @@
+.scene.active>* {
+    animation: appear .7s ease both
+}
+
+.scene.active .teddy {
+    animation: sway 2.8s ease-in-out infinite;
+    transform-origin: 50% 90%
+}
+
+.scene.active .note {
+    animation: letterUp 1.4s ease both
+}
+
+.night:before {
+    content: '';
+    inset: 0;
+    background-image: radial-gradient(circle, #fff9 1px, transparent 2px), radial-gradient(circle, #fff6 1px, transparent 2px);
+    background-size: 73px 81px, 113px 97px;
+    pointer-events: none
+}
+
+.night.lit:before {
+    background: conic-gradient(from 80deg at 0 0, #fff7, transparent 12deg, #fff4 20deg, transparent 30deg, #fff5 45deg, transparent 65deg)
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    animation: fall 3s linear forwards
+}
+
+@keyframes fall {
+    to {
+        transform: translate(var(--drift), 110vh) rotate(720deg)
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        translate: 0 12px
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0
+    }
+}
+
+@keyframes sway {
+
+    0%,
+    100% {
+        rotate: -4deg
+    }
+
+    50% {
+        rotate: 4deg;
+        translate: 0 -5px
+    }
+}
+
+@keyframes letterUp {
+    from {
+        translate: 0 65px
+    }
+
+    to {
+        translate: 0 0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: .25;
+        transform: scale(.7)
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2)
+    }
+}
+
+@keyframes untie {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -100%) rotate(18deg) scale(1.3)
+    }
+}
+
+@keyframes fadeRibbon {
+    to {
+        opacity: 0;
+        transform: scaleX(1.15)
+    }
+}
+
+@keyframes revealNote {
+    to {
+        translate: 0 -45px;
+        rotate: -4deg
+    }
+}
+
+@keyframes characterFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-2deg)
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(2deg)
+    }
+}
+
+@keyframes softSparkle {
+
+    0%,
+    100% {
+        opacity: .35;
+        transform: scale(.8)
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2)
+    }
+}
+
+.vintage-opening.unwrapping .envelope-flap {
+    animation: openEnvelope .8s forwards
+}
+
+.vintage-opening.unwrapping .birthday-note {
+    animation: liftLetter .8s forwards
+}
+
+.vintage-opening.unwrapping .lavender-bow,
+.vintage-opening.unwrapping .lavender-flowers {
+    animation: removeRibbon .6s forwards
+}
+
+@keyframes openEnvelope {
+    to {
+        transform: rotateX(180deg);
+        opacity: .4
+    }
+}
+
+@keyframes liftLetter {
+    to {
+        transform: translateY(-65px) rotate(0)
+    }
+}
+
+@keyframes removeRibbon {
+    to {
+        opacity: 0;
+        scale: 1.2
+    }
+}
+
+@keyframes balloonBob {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-4deg)
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(4deg)
+    }
+}
+
+.vintage-opening.unwrapping .gift-teddy {
+    animation: characterFloat 1s ease-in-out infinite
+}
+
+.scene.active .polaroid {
+    animation: appear .8s both
+}
+
+.scene.active .polaroid:nth-child(2) {
+    animation-delay: .15s
+}
+
+.scene.active .polaroid:nth-child(3) {
+    animation-delay: .3s
+}
